@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalp QR Kod Oluşturucu</title>
+    <!-- Harici QRCode kütüphanesi -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f7f7f7;
+            padding: 50px;
+        }
+        #qr-container {
+            display: inline-block;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        canvas {
+            display: none; /* qrcode.js'nin orijinal canvas'ı */
+        }
+        #final-canvas {
+            display: block;
+            margin: 0 auto;
+            border: 2px solid #ccc;
+        }
+        h2 { color: #d63031; }
+        .instructions {
+            margin-top: 20px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h2>Melike İçin Kalp QR Kodunuz Hazır!</h2>
+    <div id="qr-container">
+        <!-- qrcodejs buraya render edecek (gizli tutacağız) -->
+        <div id="qrcode" style="display:none;"></div>
+        <!-- Üzerine kalp çizilmiş final canvasımız -->
+        <canvas id="final-canvas" width="300" height="300"></canvas>
+    </div>
+    
+    <p class="instructions">
+        Yukarıdaki QR kodun üzerine sağ tıklayıp <strong>"Resmi Farklı Kaydet..."</strong> diyerek bilgisayarınıza indirebilirsiniz.<br>
+        <i>Not: QR Kodun düzgün çalışması için, web sitenizi internette yayınladıktan sonra URL'yi güncellemeniz gerekecektir.</i>
+    </p>
+
+    <script>
+        const qrSize = 300;
+        // Geçici Link, projenizi netlify ya da github pages'e yükleyince bu linki değiştirebilirsiniz.
+        const websiteURL = "http://localhost:8080/"; 
+
+        const qrcodeDiv = document.getElementById("qrcode");
+        
+        // 1. Standart QR kodunu oluştur (Yüksek hata toleransı)
+        const qrcode = new QRCode(qrcodeDiv, {
+            text: websiteURL,
+            width: qrSize,
+            height: qrSize,
+            colorDark : "#000000",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H // Yüksek seviye
+        });
+
+        // 2. Birkaç milisaniye bekleyip Canvas'a kalp çizimi yapalım
+        setTimeout(() => {
+            const originalCanvas = qrcodeDiv.querySelector("canvas");
+            const finalCanvas = document.getElementById("final-canvas");
+            const ctx = finalCanvas.getContext("2d");
+
+            // Orijinal kare kodu kopyala
+            ctx.drawImage(originalCanvas, 0, 0);
+
+            // Ortaya Kırmızı Kalp Çiz
+            const centerX = qrSize / 2;
+            const centerY = qrSize / 2;
+            const heartSize = qrSize * 0.25; // %25'lik boyut
+            
+            ctx.fillStyle = "#ff0000";
+            ctx.beginPath();
+            // Kalp formülü (Basit Bezier)
+            const topCurveHeight = heartSize * 0.3;
+            ctx.moveTo(centerX, centerY + heartSize / 2);
+            // Sol eğri
+            ctx.bezierCurveTo(
+                centerX - heartSize / 2, centerY - heartSize / 4, 
+                centerX - heartSize, centerY - heartSize, 
+                centerX, centerY - heartSize / 2
+            );
+            // Sağ eğri
+            ctx.bezierCurveTo(
+                centerX + heartSize, centerY - heartSize, 
+                centerX + heartSize / 2, centerY - heartSize / 4, 
+                centerX, centerY + heartSize / 2
+            );
+            ctx.fill();
+            ctx.closePath();
+
+        }, 500); // QRCode oluşturulduktan sonra çizim yapılması için kısa gecikme
+    </script>
+</body>
+</html>

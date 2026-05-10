@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seni Seviyorum Melike</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Matrix Yağmur Efekti -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- Sağ üst bana tıkla butonu -->
+    <button id="btn-click-me">Bana Tıkla</button>
+
+    <!-- Ortadaki Ördek Butonu -->
+    <div id="center-duck-container">
+        <!-- Ördek ilk başta görünmeyecek, tıkladığımızda veya başlangıçta bir düğme olacak -->
+        <button id="btn-show-duck">Açmak için dokun 💖</button>
+        <!-- Dans Eden Ördek (Başlangıçta Gizli) -->
+        <div id="duck-wrapper" class="hidden">
+            <img src="https://media.giphy.com/media/Lqi5HhmZOtVcI/giphy.gif" alt="Dancing Duck" id="dancing-duck">
+        </div>
+    </div>
+
+    <!-- 100 Dilde Sevgi Tam Ekran Penceresi (Modal) -->
+    <div id="fullscreen-modal" class="hidden">
+        <button id="btn-close-modal">&times;</button>
+        <div class="modal-content">
+            <h1 id="love-language-title">Seni Seviyorum, Melike</h1>
+            <div id="languages-container"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+}
+
+/* Matrix Background Canvas */
+#matrix-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Sağ Üst Bana Tıkla Butonu */
+#btn-click-me {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    padding: 12px 24px;
+    background: transparent;
+    color: #ff0000;
+    border: 2px solid #ff0000;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+#btn-click-me:hover {
+    background-color: #ff0000;
+    color: #000;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 0 40px rgba(255, 0, 0, 0.5);
+    transform: scale(1.05);
+}
+
+/* Ortadaki Merkez Konteyner */
+#center-duck-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Ördek Butonu (Açmak için) */
+#btn-show-duck {
+    padding: 15px 30px;
+    background: rgba(255, 0, 0, 0.1);
+    color: #ffcccc;
+    border: 1px solid #ff0000;
+    border-radius: 50px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-family: 'Dancing Script', cursive;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: all 0.5s ease;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+}
+
+#btn-show-duck:hover {
+    background: rgba(255, 0, 0, 0.3);
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+}
+
+/* Ördek Wrapper */
+#duck-wrapper {
+    margin-top: 20px;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+#duck-wrapper.hidden {
+    display: none;
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+#dancing-duck {
+    width: 250px;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
+}
+
+/* Fullscreen Modal */
+#fullscreen-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.95); /* Çok koyu siyah transparan */
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+#fullscreen-modal.hidden {
+    opacity: 0;
+    pointer-events: none; /* Tıklanabilir olmasını engeller */
+}
+
+/* Close Butonu */
+#btn-close-modal {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 4rem;
+    color: #ff0000;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+#btn-close-modal:hover {
+    transform: rotate(90deg) scale(1.2);
+    color: #ff4444;
+}
+
+/* Modal İçeriği */
+.modal-content {
+    width: 80%;
+    height: 80%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    overflow-y: hidden;
+}
+
+#love-language-title {
+    font-family: 'Dancing Script', cursive;
+    color: #ff0000;
+    font-size: 4rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+}
+
+#languages-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    scrollbar-width: thin;
+    scrollbar-color: #ff0000 #222;
+}
+
+/* Scrollbar Styles */
+#languages-container::-webkit-scrollbar {
+    width: 8px;
+}
+#languages-container::-webkit-scrollbar-track {
+    background: #111;
+    border-radius: 10px;
+}
+#languages-container::-webkit-scrollbar-thumb {
+    background: #ff0000;
+    border-radius: 10px;
+}
+
+.lang-item {
+    background: rgba(255, 0, 0, 0.1);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 1.2rem;
+    transition: transform 0.3s ease, background 0.3s ease;
+    animation: fadeIn 0.5s forwards;
+    opacity: 0;
+}
+
+.lang-item:hover {
+    background: rgba(255, 0, 0, 0.5);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
